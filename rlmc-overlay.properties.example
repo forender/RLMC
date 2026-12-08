@@ -1,0 +1,8 @@
+# RLMC overlay capture settings (copy to .minecraft/config/rlmc-overlay.properties)
+# Deprecated compatibility setting. The Minecraft window always remains visible.
+hideWindow=false
+windowWidth=1600
+windowHeight=900
+# Rocket League camera profile FOV is horizontal. Minecraft uses a vertical projection angle; the mod converts it for the 16:9 target.
+rocketLeagueHorizontalFov=110.0
+# Depth scale constants currently live in OverlayCaptureSettings.java and RLMC_Overlay.fx.
