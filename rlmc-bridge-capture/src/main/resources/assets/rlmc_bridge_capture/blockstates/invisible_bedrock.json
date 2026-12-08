@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "rlmc_bridge_capture:block/invisible_bedrock" }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "refmap": "rlmc_bridge_capture.refmap.json",
+  "package": "dev.rlmc.bridge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyboardHandlerInputInvoker",
+    "ClientPacketListenerExplosionMixin",
+    "LivingEntitySwingCombatMixin",
+    "AbstractArrowCombatMixin",
+    "GameRendererMixin",
+    "GameRendererFovInvoker",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin",
+    "MinecraftMiningMixin",
+    "ArenaBoundaryClientMoveMixin",
+    "GameRendererWorldPassMixin",
+    "OutputTargetCaptureMixin",
+    "MinecraftMainRenderTargetMixin",
+    "GuiRendererCaptureMixin",
+    "LevelRendererCaptureMixin",
+    "ScreenVirtualCursorMixin",
+    "ContainerScreenVirtualCursorMixin",
+    "ChatScreenVirtualCursorMixin",
+    "LevelChunkVisualUpdateMixin",
+    "ParticleEngineAccessor",
+    "ParticleAccessor",
+    "SingleQuadParticleAccessor",
+    "SpriteContentsAccessor",
+    "EntityRenderDispatcherCaptureMixin",
+    "BlockEntityRenderDispatcherCaptureMixin",
+    "EntitySubmitNodeStorageCaptureMixin",
+    "MouseHandlerInputAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

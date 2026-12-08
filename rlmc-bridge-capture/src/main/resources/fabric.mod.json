@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "rlmc_bridge_capture",
+  "version": "${version}",
+  "name": "RL-MC Bridge Capture & Sync",
+  "description": "Rocket League input bridge; one composited Minecraft HUD+first-person-hand image via RLM7 shared memory at 1920x1080 up to 60 FPS; raw camera pose on one loopback TCP channel; incremental baked section meshes, shared atlas and per-triangle block ownership metadata over RLMV v7; collision reuses the same cached render vertices forwarded by ReShade to the local physics bridge, including the shared +10 RL-unit lift.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.rlmc.bridge.RlMcBridge"
+    ],
+    "client": [
+      "dev.rlmc.bridge.RlMcBridgeClient"
+    ]
+  },
+  "mixins": [
+    "rlmc.mixins.json",
+    {
+      "config": "rlmc.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": ">=0.141.6",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
