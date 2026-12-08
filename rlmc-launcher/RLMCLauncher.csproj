@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RLMCLauncher</AssemblyName>
+    <RootNamespace>RLMCLauncher</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\RLMCLauncher.ico</ApplicationIcon>
+    <Version>0.1.43</Version>
+    <AssemblyVersion>0.1.43.0</AssemblyVersion>
+    <FileVersion>0.1.43.0</FileVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <Optimize>true</Optimize>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- The build script points this at a fresh user-temp staging directory. -->
+    <RouterBinaryPath Condition="'$(RouterBinaryPath)' == ''">$(MSBuildProjectDirectory)\tools\RLMCInputRouter.exe</RouterBinaryPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Drop optional, ready-to-ship binaries/installers/archives into this folder before publishing. -->
+    <RLMCBuildResourcesDir Condition="'$(RLMCBuildResourcesDir)' == ''">$(MSBuildProjectDirectory)\BuildResources</RLMCBuildResourcesDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\RLMCLauncher.ico" />
+    <!-- Only ship runtime payloads the launcher can actually consume; do not embed
+         source trees, symbols, documentation, caches or arbitrary build outputs. -->
+    <EmbeddedResource Include="$(RLMCBuildResourcesDir)\**\*.exe" Condition="Exists('$(RLMCBuildResourcesDir)')">
+      <LogicalName>RLMCLauncher.BuildResources.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(RLMCBuildResourcesDir)\**\*.jar" Condition="Exists('$(RLMCBuildResourcesDir)')">
+      <LogicalName>RLMCLauncher.BuildResources.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(RLMCBuildResourcesDir)\**\*.zip" Condition="Exists('$(RLMCBuildResourcesDir)')">
+      <LogicalName>RLMCLauncher.BuildResources.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(RLMCBuildResourcesDir)\**\*.dll" Condition="Exists('$(RLMCBuildResourcesDir)')">
+      <LogicalName>RLMCLauncher.BuildResources.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(RLMCBuildResourcesDir)\**\*.addon64" Condition="Exists('$(RLMCBuildResourcesDir)')">
+      <LogicalName>RLMCLauncher.BuildResources.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(RouterBinaryPath)" Condition="Exists('$(RouterBinaryPath)')">
+      <LogicalName>RLMCLauncher.Resources.RLMCInputRouter.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\reshade-overlay\RLMC_Overlay.fx">
+      <LogicalName>RLMCLauncher.Resources.RLMC_Overlay.fx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BalanceDefaults.ini">
+      <LogicalName>RLMCLauncher.Resources.BalanceDefaults.ini</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\\rlmc-arena-invisible-boundary-v0.7.0.zip">
+      <LogicalName>RLMCLauncher.Resources.rlmc-arena-invisible-boundary-v0.7.0.zip</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
