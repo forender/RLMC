@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "RLMC v0.7.0 invisible bedrock arena boundary for Minecraft Java 1.21.11; requires RLMC Fabric mod 0.3.81+ on server and clients",
+    "min_format": [
+      94,
+      0
+    ],
+    "max_format": [
+      94,
+      1
+    ]
+  }
+}
