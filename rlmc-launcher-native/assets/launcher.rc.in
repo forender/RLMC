@@ -1,0 +1,31 @@
+#include <windows.h>
+
+1 ICON "@CMAKE_CURRENT_SOURCE_DIR@/assets/RLMCLauncher.ico"
+@ROUTER_RESOURCE_LINE@
+@BUILD_RESOURCE_LINES@
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,2,0,0
+ PRODUCTVERSION 0,2,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "RLMC Project\0"
+            VALUE "FileDescription", "RLMC Launcher\0"
+            VALUE "FileVersion", "0.2.0.0\0"
+            VALUE "ProductName", "RLMC Launcher\0"
+            VALUE "ProductVersion", "0.2.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
